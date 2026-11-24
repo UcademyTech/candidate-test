@@ -131,7 +131,7 @@ El helper `cosineSimilarity(vecA, vecB)` ya está implementado en `knowledge.ser
 
 ## Requisitos Previos
 
-- Node.js 18+
+- Node.js 20+
 - MongoDB (local o Atlas)
 - Cuenta de OpenAI con API Key (Proporcionada en el momento de la prueba)
 
