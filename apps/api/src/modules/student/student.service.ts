@@ -6,6 +6,14 @@ import { Course, CourseDocument } from './schemas/course.schema';
 import { Progress, ProgressDocument } from './schemas/progress.schema';
 import { UpdatePreferencesDto } from './dto/update-preferences.dto';
 
+export type CourseWithProgress = Course & {
+  _id: Types.ObjectId;
+  progress: Pick<
+    Progress,
+    'completedLessons' | 'progressPercentage' | 'lastAccessedAt' | 'timeSpentMinutes'
+  > | null;
+};
+
 @Injectable()
 export class StudentService {
   constructor(
@@ -73,7 +81,7 @@ export class StudentService {
   /**
    * ✅ IMPLEMENTADO - Obtiene cursos con progreso
    */
-  async getCoursesWithProgress(studentId: string) {
+  async getCoursesWithProgress(studentId: string): Promise<CourseWithProgress[]> {
     const courses = await this.courseModel.find().lean();
     const progressRecords = await this.progressModel
       .find({ studentId: new Types.ObjectId(studentId) })
